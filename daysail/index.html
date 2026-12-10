@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unrivaled Day Sail</title>
+<meta name="theme-color" content="#EEF4F7">
+<script>
+(function(){var t;try{t=localStorage.getItem('hw_theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Day Sail">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" type="image/png" href="../icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#EAF2F6;--bg2:#F7F3EA;--blob1:rgba(77,184,202,.4);--blob2:rgba(242,205,99,.32);
+  --glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.8);--edge:rgba(255,255,255,.8);--line:rgba(14,34,54,.1);
+  --ink:#0E2236;--mist:#566B7E;--brass:#A9822F;--accent:#1F8FA3;--fair:#1B8EA2;--foul:#C0503F;--warn:#D9822B;--ok:#2E9E6A;
+  --chip:rgba(14,34,54,.06);--shadow:0 10px 30px rgba(14,34,54,.10);--sun:#F2CD63;--night:#2C3E52;
+}
+:root[data-theme="dark"]{
+  --bg1:#06121F;--bg2:#0B1F33;--blob1:rgba(47,164,184,.3);--blob2:rgba(201,164,92,.2);
+  --glass:rgba(20,40,62,.55);--glass2:rgba(22,44,68,.75);--edge:rgba(255,255,255,.12);--line:rgba(255,255,255,.09);
+  --ink:#EEF3F6;--mist:#9DB2C4;--brass:#E0BE79;--accent:#5ED0E0;--fair:#5ED0E0;--foul:#F08A78;--warn:#F2A65A;--ok:#6FD49F;
+  --chip:rgba(255,255,255,.07);--shadow:0 12px 34px rgba(0,0,0,.35);--sun:#E9CF8E;--night:#03070D;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg1)}
+html,body{margin:0}
+body{color:var(--ink);font:15px/1.5 Figtree,"Segoe UI",Arial,sans-serif;min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2))}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 15% 10%,var(--blob1),transparent 70%),radial-gradient(35% 30% at 90% 20%,var(--blob2),transparent 70%);filter:blur(20px)}
+.wrap{max-width:980px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 14px 60px}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:18px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+header.hero{padding:16px 18px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.kicker{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin:0}
+h1{font:400 clamp(1.6rem,4.5vw,2.2rem)/1.1 Marcellus,Georgia,serif;margin:4px 0 2px}
+.meta{color:var(--mist);margin:0;font-size:.88rem}
+.btn{font:600 .85rem Figtree,sans-serif;color:var(--ink);background:var(--glass2);border:1px solid var(--edge);border-radius:999px;padding:7px 14px;cursor:pointer}
+.btn.pri{background:var(--accent);color:#fff;border-color:transparent}
+:root[data-theme="dark"] .btn.pri{color:#06121F}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.search{display:flex;gap:8px;margin-top:12px;position:relative}
+.search input{flex:1;font:inherit;color:var(--ink);background:var(--glass2);border:1px solid var(--edge);border-radius:999px;padding:9px 14px}
+#results{position:absolute;top:46px;left:0;right:0;z-index:20;max-height:60vh;overflow:auto;padding:6px}
+#results[hidden]{display:none}
+#results button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:8px 10px;border-radius:10px;cursor:pointer;font:inherit;font-size:.9rem}
+#results button:hover,#results button:focus{background:var(--chip)}
+#results small{display:block;color:var(--mist);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+mark{background:rgba(242,205,99,.6);color:inherit;border-radius:3px}
+.hl{animation:hl 2.2s ease-out}
+@keyframes hl{0%{box-shadow:0 0 0 4px var(--warn)}100%{box-shadow:0 0 0 0 transparent}}
+.tabs{display:flex;gap:2px;padding:5px;margin:0 0 12px;border-radius:999px;position:sticky;top:8px;z-index:10;overflow-x:auto}
+.tabs button{font:600 .88rem Figtree,sans-serif;color:var(--mist);background:transparent;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .tabs button[aria-selected="true"]{color:#06121F}
+section.glass{padding:16px 18px;margin-bottom:12px}
+h2{font:400 1.35rem Marcellus,Georgia,serif;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:20px;border-radius:3px;background:linear-gradient(var(--accent),var(--brass))}
+h3{font:600 1rem Figtree,sans-serif;margin:12px 0 6px}
+.note{color:var(--mist);font-size:.85rem;margin:6px 0 0}
+.status{font-size:.82rem;color:var(--mist);margin:2px 0}
+.status.err{color:var(--foul)}
+ul{margin:0;padding-left:18px} li{margin:3px 0}
+ol.steps{margin:0;padding-left:22px} ol.steps li{margin:6px 0}
+/* day cards */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.day{padding:14px 16px}
+.dh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dh h3{margin:0;font:400 1.35rem Marcellus,Georgia,serif}
+.dh small{color:var(--mist)}
+.verdict{display:inline-block;font-weight:700;font-size:.85rem;padding:4px 12px;border-radius:999px;color:#fff}
+.v0{background:var(--ok)} .v1{background:var(--warn)} .v2{background:var(--foul)} .vu{background:var(--mist)}
+:root[data-theme="dark"] .verdict{color:#06121F}
+.opt{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--chip);border:1px solid var(--edge);border-left:4px solid var(--mist)}
+.opt.l0{border-left-color:var(--ok)} .opt.l1{border-left-color:var(--warn)} .opt.l2{border-left-color:var(--foul)}
+.opt b.t{font-size:1rem}
+.opt .when{font-size:1.05rem;font-weight:700;margin:2px 0}
+.opt p{margin:2px 0;font-size:.88rem}
+.why{color:var(--mist);font-size:.84rem}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--edge);white-space:nowrap}
+.chip.w1{color:var(--warn);font-weight:700}.chip.w2{color:var(--foul);font-weight:700}
+.daybtn{margin-top:10px}
+/* timeline */
+.tl{display:grid;grid-template-columns:62px 1fr;column-gap:6px;row-gap:3px;align-items:center;margin-top:10px}
+.tl .lbl{font-size:.68rem;color:var(--mist);text-align:right;line-height:1.1}
+.tk{position:relative;height:14px;font-size:.66rem;color:var(--mist)}
+.tk span{position:absolute;transform:translateX(-50%)}
+.lane{position:relative;border-radius:4px;overflow:hidden;background:var(--chip);height:20px}
+.lane i{position:absolute;top:0;bottom:0;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:.64rem;font-weight:600;border-left:1px solid rgba(255,255,255,.25);white-space:nowrap;overflow:hidden}
+.sunl{height:8px;background:var(--night)} .sunl i{background:var(--sun)}
+.f0{background:color-mix(in srgb,var(--ok) 22%,transparent)} .f1{background:color-mix(in srgb,var(--warn) 28%,transparent)} .f2{background:color-mix(in srgb,var(--foul) 26%,transparent)}
+.in{background:color-mix(in srgb,var(--fair) 22%,transparent)} .out{background:color-mix(in srgb,var(--foul) 18%,transparent)}
+.plan i{background:var(--brass);color:#fff;border-radius:3px;top:3px;bottom:3px}
+.plan i.h{background:var(--accent)}
+.ship{position:absolute;top:0;bottom:0;width:3px;background:var(--foul)}
+.ship.int{background:var(--mist);opacity:.6}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mist);border-bottom:1px solid var(--line);padding:6px}
+td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top}
+tr.x td{color:var(--foul);font-weight:600}
+.num{text-align:right;white-space:nowrap}
+textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;color:var(--ink);background:var(--glass2);border:1px solid var(--edge);border-radius:10px;padding:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.set{display:flex;flex-direction:column;font-size:.78rem;color:var(--mist);gap:3px}
+label.set input{font:inherit;width:90px;padding:6px 8px;border-radius:8px;border:1px solid var(--edge);background:var(--glass2);color:var(--ink)}
+.setgrid{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
+.marks td:first-child{width:28px;font-weight:700}
+.side{font-weight:700} .side.L{color:var(--foul)} .side.R{color:var(--fair)}
+.call{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--chip);border:1px solid var(--edge);font-size:.9rem}
+.call b{color:var(--warn)}
+footer{color:var(--mist);font-size:.78rem;padding:12px 16px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}.tabs button{padding:7px 10px;font-size:.8rem}.tl{grid-template-columns:50px 1fr}}
+@media print{body::before{display:none}html,body{background:#fff}.glass{background:#fff;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}.tabs,.search,.btn{display:none!important}.pane[hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero glass">
+  <div class="top">
+    <div>
+      <p class="kicker">Royal Clarence Marina · Berth C17</p>
+      <h1>Unrivaled Day Sail</h1>
+      <p class="meta">Is it a good day to go out, and when? Solent or harbour, for a couple of hours.</p>
+    </div>
+    <button class="btn" id="theme" type="button"></button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search everything: e.g. Ballast, ferry, gusts, Saturday" autocomplete="off" aria-label="Search">
+    <div id="results" class="glass" hidden></div>
+  </div>
+</header>
+
+<nav class="tabs glass" role="tablist">
+  <button role="tab" data-p="home" aria-selected="true">Home</button>
+  <button role="tab" data-p="days" aria-selected="false">Day detail</button>
+  <button role="tab" data-p="ships" aria-selected="false">Shipping</button>
+  <button role="tab" data-p="pilot" aria-selected="false">Pilotage</button>
+  <button role="tab" data-p="settings" aria-selected="false">Settings</button>
+</nav>
+
+<!-- HOME -->
+<div class="pane" id="p-home">
+  <section class="glass">
+    <h2>This weekend</h2>
+    <div id="weekend" class="days"><p class="status">Loading tides and forecast…</p></div>
+    <div class="facts" style="margin-top:12px">
+      <button class="btn" id="showAll" type="button">Show other days</button>
+      <button class="btn" id="refresh" type="button">↻ Refresh forecast</button>
+    </div>
+    <div id="others" class="days" style="margin-top:12px" hidden></div>
+    <p class="status" id="dstatus"></p>
+  </section>
+  <section class="glass">
+    <h2>How to use it</h2>
+    <ol class="steps">
+      <li><b>Open it during the week</b> to see which weekend days look good. The weather updates every time you open it.</li>
+      <li><b>On Friday afternoon</b>, open it again. The Navy publish weekend ship movements at midday Friday, and they appear here automatically by about 13:30. Check for ship clashes on your day.</li>
+      <li><b>Pick a day and an option:</b> Solent (out through the harbour entrance) or Harbour (stay inside). Tap <b>Day detail</b> to see the timings, tide and wind hour by hour.</li>
+      <li><b>Before you slip:</b> read the Pilotage tab for the harbour entrance rules, and listen on VHF 11.</li>
+    </ol>
+    <p class="note">Verdicts: <span class="verdict v0">Good</span> <span class="verdict v1">Possible</span> <span class="verdict v2">No</span>. They're based on wind, gusts, daylight, tidal stream in the harbour entrance, tide height for the harbour, and big-ship movements. They're a guide, not a substitute for your own judgement on the day.</p>
+  </section>
+</div>
+
+<!-- DAY DETAIL -->
+<div class="pane" id="p-days" hidden>
+  <section class="glass">
+    <h2>Day detail</h2>
+    <p class="note" style="margin-top:-4px">Hour by hour for each day: daylight, tide height, the stream in the harbour entrance (→ in, ← out), wind, ship movements and the suggested plans.</p>
+    <div id="detail"></div>
+  </section>
+</div>
+
+<!-- SHIPPING -->
+<div class="pane" id="p-ships" hidden>
+  <section class="glass">
+    <h2>KHM shipping movements</h2>
+    <p class="status" id="sstatus"></p>
+    <p class="note">Movements are published by the King's Harbour Master at midday the working day before, so weekend movements appear on Friday afternoon. This app picks them up automatically. Any movement to or from <b>OSB</b> (outside, at sea) passes through the harbour entrance, and those are the ones that matter for your timings.</p>
+    <div id="shiplist"></div>
+    <h3>Add movements by hand</h3>
+    <p class="note">If they haven't loaded, open the <a href="https://sccd.royalnavy.mod.uk/pdf/khm/shipping/portsmouth/today" target="_blank" rel="noopener">KHM movements PDF</a>, select all, copy, and paste here.</p>
+    <textarea id="shippaste" placeholder="Paste the movements text here"></textarea>
+    <div class="facts"><button class="btn pri" id="shipload" type="button">Add pasted movements</button><button class="btn" id="shipclear" type="button">Clear hand-added</button></div>
+  </section>
+</div>
+
+<!-- PILOTAGE -->
+<div class="pane" id="p-pilot" hidden>
+  <section class="glass">
+    <h2>Leaving: Royal Clarence to the Solent</h2>
+    <ol class="steps">
+      <li><b>Before you slip:</b> engine on, VHF on <b>Ch 11</b> (QHM Portsmouth), and Ch 16. Check for ship movements on the Shipping tab.</li>
+      <li><b>Leave the marina</b> into the harbour on the Gosport side. Turn right (south) towards the entrance. <b>10 kn speed limit</b> in the harbour.</li>
+      <li><b>Keep to the Gosport (west) side.</b> Watch for the Gosport ferry crossing to Portsmouth, and keep 50 m from MOD ships and property, 100 m from submarines.</li>
+      <li><b>Small Boat Channel, going out:</b> boats under 20 m must use it, with the engine running between Ballast Beacon and No 4 Bar buoy. Don't loiter. Keep to the starboard (right) side of the channel.</li>
+      <li><b>Pass the marks like this (going out):</b>
+        <table class="marks" style="margin-top:6px">
+          <tr><th></th><th>Mark</th><th>Light</th><th>Keep it on your</th></tr>
+          <tr><td>1</td><td>Ballast Beacon (red)</td><td>Fl R 2.5s</td><td><span class="side L">LEFT</span> (you pass close west of it)</td></tr>
+          <tr><td>2</td><td>BC4 beacon</td><td>tide gauge</td><td>Follow the line of red marks</td></tr>
+          <tr><td>3</td><td>BC Outer (red), off Fort Blockhouse</td><td>Oc R 15s</td><td><span class="side R">RIGHT</span> (everyone passes east of it)</td></tr>
+          <tr><td>4</td><td>No 4 Bar buoy (red)</td><td>Q R</td><td><span class="side L">LEFT</span> (leave to port)</td></tr>
+        </table>
+      </li>
+      <li><b>Clear of No 4 Bar,</b> you're out. Only cross the main channel south of No 4 Bar. Then choose your sailing area.</li>
+    </ol>
+    <div class="call"><b>Coming back in:</b> reverse it. Make for No 4 Bar and leave it on your <b>left</b>. Pass <b>east</b> of BC Outer (it's on your left coming in). Pass <b>close east</b> of Ballast Beacon (on your left). Keep to the right, engine running, then turn left into Royal Clarence on the Gosport side. Don't come in against a strong ebb: see the entrance stream on Day detail.</div>
+    <p class="note">From the King's Harbour Master's "Entering the Harbour" rules. Check the marks on your chart or plotter. Where this page and the official rules differ, the official rules apply.</p>
+  </section>
+  <section class="glass">
+    <h2>Staying in the harbour</h2>
+    <ul>
+      <li>The main channel is deep but busy, with Navy ships, ferries and the Gosport ferry. Stay out of the way of anything big and keep to the starboard side.</li>
+      <li>Most of the upper harbour (towards Portchester and Fareham) is shallow and dries at low water. With a 1.8 m draft, stick to the marked channels and only go up there when the tide is well up. The app's Harbour window uses a minimum tide height, which you can set on the Settings tab.</li>
+      <li>Keep clear of the naval base, and 50 m from MOD ships and property.</li>
+    </ul>
+  </section>
+  <section class="glass">
+    <h2>Channels and contacts</h2>
+    <table>
+      <tr><th>Who</th><th class="num">VHF</th><th>Notes</th></tr>
+      <tr><td>Coastguard</td><td class="num">16</td><td>Distress and safety</td></tr>
+      <tr><td>QHM Portsmouth</td><td class="num">11</td><td>Listen in the harbour and entrance. 023 9272 3694</td></tr>
+      <tr><td>Royal Clarence Marina</td><td class="num">80</td><td>023 9252 3523</td></tr>
+      <tr><td>NCI Gosport</td><td class="num">65</td><td>Radio checks. Entrance conditions at 10:20 and 14:30</td></tr>
+    </table>
+  </section>
+</div>
+
+<!-- SETTINGS -->
+<div class="pane" id="p-settings" hidden>
+  <section class="glass">
+    <h2>Settings</h2>
+    <div class="setgrid">
+      <label class="set">Preferred slip (hour, e.g. 10.5)<input type="number" id="prefSlip" step="0.5"></label>
+      <label class="set">Wind good up to (kn)<input type="number" id="meanGo" step="1"></label>
+      <label class="set">Wind max (kn)<input type="number" id="meanMax" step="1"></label>
+      <label class="set">Gusts good up to (kn)<input type="number" id="gustGo" step="1"></label>
+      <label class="set">Gusts max (kn)<input type="number" id="gustMax" step="1"></label>
+      <label class="set">Solent sail (hours)<input type="number" id="sailH" step="0.5"></label>
+      <label class="set">Berth to entrance (min)<input type="number" id="leg" step="5"></label>
+      <label class="set">Harbour sail min (hours)<input type="number" id="harbH" step="0.5"></label>
+      <label class="set">Harbour min tide (m)<input type="number" id="harbTide" step="0.1"></label>
+      <label class="set">Max ebb to come in (kn)<input type="number" id="ebbMax" step="0.5"></label>
+      <label class="set">Ship clearance (min)<input type="number" id="shipGap" step="5"></label>
+      <label class="set">Back before sunset (min)<input type="number" id="setBuf" step="15"></label>
+    </div>
+    <div class="facts" style="margin-top:12px"><button class="btn" id="reset" type="button">Reset defaults</button></div>
+    <p class="note">The harbour entrance stream is estimated from the tide: in (flood) from low water to high water, out (ebb) from high water to low water, strongest in the middle and stronger on springs. The ebb is the stronger of the two. These are estimates, so check a tidal stream atlas. Harbour min tide is the Portsmouth tide height you need for the shallower parts of the harbour. Set it from your chart for where you want to go.</p>
+  </section>
+</div>
+
+<footer class="glass">Tides: KHM Portsmouth, produced by permission of the UK Hydrographic Office, © Crown copyright. Ship movements: KHM Portsmouth. Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). A planning aid only. Always check the latest forecast, notices and conditions. The skipper is responsible for all decisions.</footer>
+</div>
+
+<script>
+const TZ='Europe/London',H=36e5,M=6e4;
+const DEF={prefSlip:10,meanGo:12,meanMax:16,gustGo:18,gustMax:22,sailH:2.5,leg:20,harbH:2,harbTide:2.5,ebbMax:1.5,shipGap:20,setBuf:30};
+const $=id=>document.getElementById(id);
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let cfg={...DEF,...load('ds_cfg',{})};
+let feed=load('hw_feed',null), wx=load('ds_wx',null), ships=load('ds_ships',{updated:null,days:{}}), handShips=load('ds_hand',{});
+
+// time helpers
+const PF=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'short'});
+function parts(ms){const o={};PF.formatToParts(new Date(ms)).forEach(p=>o[p.type]=p.value);return o}
+function off(ms){const p=parts(ms);return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)-Math.floor(ms/1000)*1000}
+function local(y,m,d,hh=0,mm=0){const g=Date.UTC(y,m-1,d,hh,mm);return g-off(g)}
+const hm=ms=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}).format(new Date(ms));
+const dayName=ms=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'long'}).format(new Date(ms));
+const dLabel=ms=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,day:'numeric',month:'short'}).format(new Date(ms));
+const ymd=s=>s.slice(0,10).split('-').map(Number);
+function at(ds,t){if(!t)return null;const[y,m,d]=ymd(ds);const[hh,mm]=t.split(':').map(Number);return local(y,m,d,hh,mm)}
+const iso=ms=>{const p=parts(ms);return `${p.year}-${p.month}-${p.day}`};
+
+// tides
+function events(days){const ev=[];days.forEach(d=>[['hWtime1','hWheight1',1],['hWtime2','hWheight2',1],['lWtime1','lWheight1',0],['lWtime2','lWheight2',0]].forEach(([tk,hk,hw])=>{const t=at(d.date,d[tk]);if(t!=null&&d[hk]!=null)ev.push({t,h:+d[hk],hw:!!hw})}));return ev.sort((a,b)=>a.t-b.t)}
+let EV=[];
+function height(t){for(let i=0;i<EV.length-1;i++){const a=EV[i],b=EV[i+1];if(t>=a.t&&t<=b.t){const f=(t-a.t)/(b.t-a.t);return a.h+(b.h-a.h)*(1-Math.cos(Math.PI*f))/2}}return null}
+// entrance stream: + into harbour (flood), - out (ebb)
+function entrance(t){for(let i=0;i<EV.length-1;i++){const a=EV[i],b=EV[i+1];if(t>=a.t&&t<b.t){const f=(t-a.t)/(b.t-a.t),range=Math.abs(b.h-a.h),k=Math.max(0,Math.min(1.2,(range-1.9)/2.1));
+  if(!a.hw){const peak=1.0+1.0*k;return peak*Math.sin(Math.PI*f)} const peak=1.5+1.8*k;return -peak*Math.sin(Math.PI*f)}}return null}
+
+// weather (Open-Meteo): 0 harbour, 1 Solent off Gilkicker
+const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=50.80,50.77&longitude=-1.12,-1.15&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation_probability,visibility,temperature_2m&wind_speed_unit=kn&timeformat=unixtime&forecast_days=16';
+const C16=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];const cmp=d=>C16[Math.round(d/22.5)%16];
+function wAt(t,loc){if(!wx)return null;const d=wx[loc]||wx[0];const i=d.t.indexOf(Math.floor(t/H)*3600);if(i<0||d.s[i]==null)return null;return{s:d.s[i],g:d.g[i],d:d.d[i],r:d.r?.[i],v:d.v?.[i],tc:d.tc?.[i]}}
+function lvl(w){if(!w)return null;const a=w.s<=cfg.meanGo?0:w.s<=cfg.meanMax?1:2,b=w.g<=cfg.gustGo?0:w.g<=cfg.gustMax?1:2,c=w.v!=null&&w.v<2000?2:0;return Math.max(a,b,c)}
+function wSpan(a,b,loc){let L=0,s=0,g=0,r=0,x=0,y=0,n=0;for(let t=Math.floor(a/H)*H;t<b;t+=H){const w=wAt(t,loc);if(!w)return null;L=Math.max(L,lvl(w));s=Math.max(s,w.s);g=Math.max(g,w.g);r=Math.max(r,w.r??0);x+=Math.sin(w.d*Math.PI/180);y+=Math.cos(w.d*Math.PI/180);n++}if(!n)return null;return{L,s,g,r,d:(Math.atan2(x,y)*180/Math.PI+360)%360}}
+
+// ships
+function shipsFor(date){const a=(ships.days||{})[date]||[],b=handShips[date]||[];const all=[...a,...b];const seen=new Set();return all.filter(s=>{const k=s.time+s.ship;if(seen.has(k))return false;seen.add(k);return true}).sort((x,y)=>x.time.localeCompare(y.time))}
+const crosses=s=>s.from==='OSB'||s.to==='OSB';
+
+// planning
+function planDay(day){
+  const [y,m,d]=ymd(day.date),mid=local(y,m,d),date=day.date.slice(0,10);
+  const rise=at(day.date,day.sunrise)??mid+8*H,set=at(day.date,day.sunset)??mid+16*H;
+  const list=shipsFor(date),ent=list.filter(crosses).map(s=>{const[hh,mm]=s.time.split(':').map(Number);return{...s,t:local(y,m,d,hh,mm)}});
+  const gap=cfg.shipGap*M,leg=cfg.leg*M,sail=cfg.sailH*H,last=set-cfg.setBuf*M;
+  const clash=t=>ent.filter(s=>Math.abs(s.t-t)<gap+15*M);
+  // Solent
+  let best=null,good=[];
+  for(let D=Math.ceil((rise+15*M)/(15*M))*15*M;D+leg*2+sail<=last;D+=15*M){
+    const ex=D+leg,re=ex+sail,back=re+leg;
+    const w=wSpan(D,back,1),eIn=entrance(re),eOut=entrance(ex);
+    if(eIn==null)continue;
+    let L=w?w.L:0,why=[];
+    if(eIn<-cfg.ebbMax){L=Math.max(L,eIn<-cfg.ebbMax-1?2:1);why.push(`coming in against a ${(-eIn).toFixed(1)} kn ebb`)}
+    if(eOut>1.8){L=Math.max(L,1);why.push(`going out against a ${eOut.toFixed(1)} kn flood`)}
+    const cs=[...clash(ex),...clash(re)];if(cs.length){L=Math.max(L,1);why.push(cs.map(s=>`${s.ship} ${s.time}`).join(', '))}
+    const pref=local(y,m,d,Math.floor(cfg.prefSlip),Math.round((cfg.prefSlip%1)*60));
+    const c={D,ex,re,back,w,L,why,eIn,eOut,score:(L*100)+(eIn<0?-eIn*10:0)+(eOut>0?eOut*4:0)+cs.length*30+Math.abs(D-pref)/H*3};
+    if(!best||c.score<best.score)best=c;
+    if(L===0&&!cs.length)good.push(c);
+  }
+  // Harbour
+  let hBest=null;
+  {let run=null;const step=15*M;
+    for(let t=Math.ceil((rise+15*M)/step)*step;t<=last;t+=step){const h=height(t),w=wAt(t,0),L=lvl(w)??0;const ok=h!=null&&h>=cfg.harbTide&&L<2;
+      if(ok){if(!run)run={a:t,L:0};run.b=t;run.L=Math.max(run.L,L)}else if(run){if(!hBest||run.b-run.a>hBest.b-hBest.a)hBest=run;run=null}}
+    if(run&&(!hBest||run.b-run.a>hBest.b-hBest.a))hBest=run;
+    if(hBest){hBest.ok=hBest.b-hBest.a>=cfg.harbH*H;hBest.w=wSpan(hBest.a,hBest.b,0);hBest.L=hBest.ok?Math.max(hBest.L,hBest.w?hBest.w.L:0):2;
+      hBest.ships=list.filter(s=>{const[hh,mm]=s.time.split(':').map(Number),t=local(y,m,d,hh,mm);return t>=hBest.a-30*M&&t<=hBest.b+30*M})}}
+  const dayW=wSpan(rise,set,1);
+  const hasWx=!!wSpan(rise,rise+H,1);
+  const sL=best?best.L:2,hL=hBest?hBest.L:2;
+  return {date,mid,rise,set,best,good,hBest,dayW,hasWx,list,ent,sL,hL,L:Math.min(sL,hL),published:((ships.days||{})[date]||handShips[date])?true:false};
+}
+
+const VERD=['Good','Possible','No'];
+function streamTxt(b){const f=e=>Math.abs(e)<0.3?'near slack':e>0?`flood running in ${e.toFixed(1)} kn`:`ebb running out ${(-e).toFixed(1)} kn`;return `Entrance stream: going out, ${f(b.eOut)}. Coming back, ${f(b.eIn)}.`}
+function ranges(ts){const out=[];let a=null,p=null;ts.forEach(t=>{if(a==null){a=p=t}else if(t-p<=15*M){p=t}else{out.push(a===p?hm(a):hm(a)+' to '+hm(p));a=p=t}});if(a!=null)out.push(a===p?hm(a):hm(a)+' to '+hm(p));return out}
+function card(P,full){
+  const name=dayName(P.mid+12*H),dl=dLabel(P.mid+12*H);
+  const v=P.hasWx?`<span class="verdict v${P.L}">${VERD[P.L]}</span>`:'<span class="verdict vu">No forecast yet</span>';
+  const b=P.best,h=P.hBest;
+  const sol=b?`<div class="opt l${P.sL}"><b class="t">⛵ Solent</b> <span class="why">${VERD[P.sL]}</span>
+    <div class="when">Slip ${hm(b.D)} · out ${hm(b.ex)} · back in ${hm(b.re)} · berthed ${hm(b.back)}</div>
+    ${b.why.length?`<p class="why">Watch: ${b.why.join('; ')}.</p>`:`<p class="why">${streamTxt(b)}</p>`}
+    ${P.good.length>1?`<p class="why">All good slip times: ${ranges(P.good.map(g=>g.D)).join(', ')}.</p>`:''}</div>`
+    :`<div class="opt l2"><b class="t">⛵ Solent</b> <span class="why">No</span><p class="why">Not enough daylight for a ${cfg.sailH} h sail.</p></div>`;
+  const har=h?`<div class="opt l${P.hL}"><b class="t">⚓ Harbour</b> <span class="why">${VERD[P.hL]}</span>
+    <div class="when">${hm(h.a)} to ${hm(h.b)}</div><p class="why">Tide above ${cfg.harbTide} m${h.ships&&h.ships.length?`. Ships moving: ${h.ships.map(s=>s.ship+' '+s.time).join(', ')}`:''}.${h.ok?'':' Window too short.'}</p></div>`
+    :`<div class="opt l2"><b class="t">⚓ Harbour</b> <span class="why">No</span><p class="why">Tide not above ${cfg.harbTide} m in daylight.</p></div>`;
+  const w=P.dayW;
+  const chips=[w?`<span class="chip ${w.L?'w'+w.L:''}">${cmp(w.d)} up to ${Math.round(w.s)} kn, gusts ${Math.round(w.g)}</span>`:'',w?`<span class="chip">Rain up to ${w.r}%</span>`:'',
+    ...EV.filter(e=>e.hw&&e.t>=P.mid&&e.t<P.mid+24*H).map(e=>`<span class="chip">HW ${hm(e.t)} ${e.h.toFixed(1)} m</span>`),
+    `<span class="chip">Light ${hm(P.rise)} to ${hm(P.set)}</span>`,
+    P.published?`<span class="chip ${P.ent.length?'w1':''}">${P.ent.length} ship${P.ent.length===1?'':'s'} through the entrance</span>`:'<span class="chip">Ships: published midday the working day before</span>'].join('');
+  return `<article class="day glass" data-date="${P.date}"><div class="dh"><h3>${name}</h3><small>${dl}</small>${v}</div>${sol}${har}<div class="facts">${chips}</div>
+    ${full?'':`<button class="btn daybtn" data-go="${P.date}" type="button">Day detail →</button>`}</article>`;
+}
+
+function timeline(P){
+  const s0=Math.floor((P.rise-H)/H)*H,s1=Math.ceil((P.set+H)/H)*H,span=s1-s0,pct=t=>Math.max(0,Math.min(100,(t-s0)/span*100));
+  const box=(a,b,c='',t='',ti='')=>`<i class="${c}" style="left:${pct(a)}%;width:${pct(b)-pct(a)}%"${ti?` title="${ti}"`:''}>${t}</i>`;
+  let tk='',tide='',str='',wl='';
+  for(let t=s0;t<=s1;t+=2*H)tk+=`<span style="left:${pct(t)}%">${hm(t).slice(0,2)}</span>`;
+  for(let t=s0;t<s1;t+=H){const h=height(t+H/2),e=entrance(t+H/2),w=wAt(t,1);
+    if(h!=null)tide+=box(t,t+H,h>=cfg.harbTide?'f0':'',h.toFixed(1),`Tide ${h.toFixed(1)} m`);
+    if(e!=null)str+=box(t,t+H,Math.abs(e)<0.3?'':e>0?'in':'out',Math.abs(e)<0.3?'·':(e>0?'→':'←')+Math.abs(e).toFixed(1),e>0?'Flood, into harbour':'Ebb, out of harbour');
+    if(w)wl+=box(t,t+H,'f'+lvl(w),Math.round(w.s)+'/'+Math.round(w.g),`${cmp(w.d)} ${Math.round(w.s)} kn, gusts ${Math.round(w.g)}`)}
+  const [y,m,d]=ymd(P.date);
+  const sh=P.list.map(s=>{const[hh,mm]=s.time.split(':').map(Number),t=local(y,m,d,hh,mm);return t>=s0&&t<=s1?`<div class="ship ${crosses(s)?'':'int'}" style="left:${pct(t)}%" title="${s.time} ${s.ship} ${s.from} to ${s.to}"></div>`:''}).join('');
+  const plan=(P.best?box(P.best.D,P.best.back,'','Solent','Solent plan'):'');
+  const hplan=P.hBest&&P.hBest.ok?box(P.hBest.a,P.hBest.b,'h','Harbour','Harbour window'):'';
+  return `<div class="tl"><span></span><div class="tk">${tk}</div>
+    <span class="lbl">Daylight</span><div class="lane sunl">${box(P.rise,P.set)}</div>
+    <span class="lbl">Tide (m)</span><div class="lane">${tide}</div>
+    <span class="lbl">Entrance stream</span><div class="lane">${str}</div>
+    <span class="lbl">Wind / gust</span><div class="lane">${wl||'<i style="left:0;right:0;color:var(--mist);font-weight:400">No forecast yet</i>'}</div>
+    <span class="lbl">Ships</span><div class="lane">${sh}</div>
+    <span class="lbl">Solent</span><div class="lane plan">${plan}</div>
+    <span class="lbl">Harbour</span><div class="lane plan">${hplan}</div></div>`;
+}
+
+function render(){
+  if(!feed){$('weekend').innerHTML='<p class="status err">No tide data yet. Check your connection and tap Refresh.</p>';return}
+  EV=events(feed);
+  const p0=parts(Date.now()),today=local(+p0.year,+p0.month,+p0.day);
+  const days=feed.map(planDay).filter(P=>P.mid>=today);
+  const isWE=P=>{const w=parts(P.mid+12*H).weekday;return w==='Sat'||w==='Sun'};
+  const we=days.filter(isWE).slice(0,2);
+  $('weekend').innerHTML=we.map(P=>card(P)).join('')||'<p class="status">No weekend days in the tide data.</p>';
+  $('others').innerHTML=days.filter(P=>!we.includes(P)).slice(0,14).map(P=>card(P)).join('');
+  $('detail').innerHTML=days.slice(0,16).map(P=>`<div id="dd-${P.date}">${card(P,true)}<div class="glass" style="padding:10px 12px;margin:-4px 0 14px">${timeline(P)}
+    ${P.list.length?`<table style="margin-top:10px"><tr><th>Time</th><th>Ship</th><th>From</th><th>To</th></tr>${P.list.map(s=>`<tr class="${crosses(s)?'x':''}"><td>${s.time}</td><td>${s.ship}</td><td>${s.from}</td><td>${s.to}</td></tr>`).join('')}</table>`:''}</div></div>`).join('');
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show('days');const el=$('dd-'+b.dataset.go);if(el){el.scrollIntoView({behavior:'smooth'});el.classList.add('hl')}});
+  renderShips();
+}
+
+function renderShips(){
+  const all={...(ships.days||{})};Object.keys(handShips).forEach(k=>all[k]=shipsFor(k));
+  const keys=Object.keys(all).sort().filter(k=>k>=iso(Date.now()));
+  $('sstatus').textContent=ships.updated?`Automatic movements last checked ${ships.updated.replace('T',' ').replace('Z',' UTC')}.`:'Automatic movements not loaded yet.';
+  $('shiplist').innerHTML=keys.length?keys.map(k=>{const[y,m,d]=ymd(k),t=local(y,m,d,12);return `<h3>${dayName(t)} ${dLabel(t)}</h3><table><tr><th>Time</th><th>Ship</th><th>From</th><th>To</th><th>Notes</th></tr>${shipsFor(k).map(s=>`<tr class="${crosses(s)?'x':''}"><td>${s.time}</td><td>${s.ship}</td><td>${s.from}</td><td>${s.to}</td><td>${s.notes||''}</td></tr>`).join('')}</table>`}).join(''):'<p class="note">No upcoming movements loaded. Weekend movements are published Friday midday.</p>';
+}
+
+// parse pasted PDF text (same rules as the nightly job)
+const MON=['january','february','march','april','may','june','july','august','september','october','november','december'];
+function parseShips(text){
+  const m=text.match(/MOVEMENTS\s+\w+\s+(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);let date=null;
+  if(m)date=`${m[3]}-${String(MON.indexOf(m[2].toLowerCase())+1).padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  const body=text.split(/\n\s*(?:Notes|Planned Diving)/)[0];
+  const CODE='(?:OSB|[A-Z]{2,4}\\d{0,2}(?:-[A-Z0-9]+)?)';
+  const re=new RegExp(`(?:^|\\s)(\\d{1,3})\\s+(\\d{4})\\s+((?:[A-Z][A-Z'.&]*\\s+)+?)(${CODE})\\s+(${CODE})(?=\\s|$)`,'g');
+  const rows=[];let r;while((r=re.exec(body))){rows.push({time:r[2].slice(0,2)+':'+r[2].slice(2),ship:r[3].trim().replace(/\s+/g,' '),from:r[4],to:r[5],notes:'hand-added'})}
+  return {date,rows};
+}
+
+// data loading
+function setS(msg,err){$('dstatus').textContent=msg;$('dstatus').className='status'+(err?' err':'')}
+async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+async function refresh(force){
+  const jobs=[];
+  jobs.push(getJSON('../tides.json?'+Date.now()).then(d=>{if(Array.isArray(d)&&d[0]&&'hWtime1'in d[0]){feed=d;save('hw_feed',d)}}).catch(()=>{}));
+  jobs.push(getJSON('../ships.json?'+Date.now()).then(d=>{if(d&&d.days){ships=d;save('ds_ships',d)}}).catch(()=>{}));
+  if(force||!wx||Date.now()-wx.at>60*M)jobs.push(getJSON(WX_URL).then(j=>{const a=Array.isArray(j)?j:[j];wx=a.map(x=>({t:x.hourly.time,s:x.hourly.wind_speed_10m,g:x.hourly.wind_gusts_10m,d:x.hourly.wind_direction_10m,r:x.hourly.precipitation_probability,v:x.hourly.visibility,tc:x.hourly.temperature_2m}));wx.at=Date.now();save('ds_wx',Object.assign([...wx],{}));save('ds_wx_at',Date.now())}).catch(()=>{}));
+  await Promise.all(jobs);
+  const at=load('ds_wx_at',null);
+  setS(feed?`Tides to ${feed[feed.length-1].date.slice(0,10)}. ${at?`Forecast updated ${dLabel(at)} ${hm(at)}.`:'No forecast loaded (offline?).'}`:'No tide data. Check your connection.',!feed);
+  render();
+}
+(function(){const a=load('ds_wx_at',null);if(wx&&a)wx.at=a})();
+
+// tabs and search
+function show(p){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.id!=='p-'+p);window.scrollTo({top:0})}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.p));
+const TABN={home:'Home',days:'Day detail',ships:'Shipping',pilot:'Pilotage',settings:'Settings'};
+function doSearch(){
+  const q=$('q').value.trim().toLowerCase(),box=$('results');
+  if(q.length<2){box.hidden=true;return}
+  const hits=[];
+  document.querySelectorAll('.pane').forEach(p=>{p.querySelectorAll('li,p,td,h3,.when,.chip,label').forEach(el=>{
+    if(el.querySelector('li,p,td,h3'))return;const t=el.textContent.replace(/\s+/g,' ').trim();const i=t.toLowerCase().indexOf(q);
+    if(i>=0&&hits.length<40)hits.push({p:p.id.slice(2),el,snip:(i>40?'…':'')+t.slice(Math.max(0,i-40),i+q.length+60)})})});
+  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  box.innerHTML=hits.length?hits.map((h,k)=>`<button data-k="${k}"><small>${TABN[h.p]}</small>${esc(h.snip).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig'),m=>`<mark>${m}</mark>`)}</button>`).join(''):'<p class="note" style="padding:8px">No matches.</p>';
+  box.hidden=false;
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const h=hits[+b.dataset.k];show(h.p);box.hidden=true;setTimeout(()=>{h.el.scrollIntoView({behavior:'smooth',block:'center'});h.el.classList.remove('hl');void h.el.offsetWidth;h.el.classList.add('hl')},50)});
+}
+$('q').addEventListener('input',doSearch);
+$('q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('q').value='';$('results').hidden=true}});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('results').hidden=true});
+
+// buttons
+$('showAll').onclick=()=>{const o=$('others');o.hidden=!o.hidden;$('showAll').textContent=o.hidden?'Show other days':'Hide other days'};
+$('refresh').onclick=()=>refresh(true);
+$('shipload').onclick=()=>{const {date,rows}=parseShips($('shippaste').value);
+  if(!date||!rows.length){alert("Couldn't read that. Copy the whole PDF page, including the title with the date.");return}
+  handShips[date]=rows;save('ds_hand',handShips);$('shippaste').value='';render();alert(`Added ${rows.length} movements for ${date}.`)};
+$('shipclear').onclick=()=>{handShips={};save('ds_hand',handShips);render()};
+const KEYS=Object.keys(DEF);
+function sync(){KEYS.forEach(k=>$(k).value=cfg[k])}
+KEYS.forEach(k=>$(k).addEventListener('input',()=>{const v=parseFloat($(k).value);if(!isNaN(v)){cfg[k]=v;save('ds_cfg',cfg);render()}}));
+$('reset').onclick=()=>{cfg={...DEF};save('ds_cfg',cfg);sync();render()};
+function theme(t){document.documentElement.setAttribute('data-theme',t);$('theme').textContent=t==='dark'?'☀ Light':'☾ Dark';document.querySelector('meta[name=theme-color]').content=t==='dark'?'#06121F':'#EEF4F7'}
+$('theme').onclick=()=>{const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem('hw_theme',t)}catch(e){}theme(t)};
+theme(document.documentElement.getAttribute('data-theme'));
+
+sync();render();refresh(false);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Unrivaled Day Sail",
+  "short_name": "Day Sail",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EEF4F7",
+  "theme_color": "#0E2236",
+  "icons": [
+    { "src": "../icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "../icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,9 +1,11 @@
-name: Fetch tides
+name: Fetch tides and shipping
 
 on:
   schedule:
-    - cron: '15 3 * * *'   # every night, about 04:15 UK time
-  workflow_dispatch:        # lets you run it by hand from the Actions tab
+    - cron: '15 3 * * *'    # about 03:15 UK (winter): tides
+    - cron: '20 13 * * *'   # after KHM publishes next-day movements at midday
+    - cron: '20 18 * * *'   # catch late updates
+  workflow_dispatch:         # run it by hand from the Actions tab
 
 permissions:
   contents: write
@@ -26,10 +28,25 @@ jobs:
           python3 -c "import json; d=json.load(open('tides.new.json')); assert isinstance(d,list) and d and 'hWtime1' in d[0], 'Unexpected feed format'"
           mv tides.new.json tides.json
 
+      - name: Download KHM shipping movements (today and tomorrow)
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          for d in today tomorrow; do
+            curl -fsSL --retry 2 \
+              -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36" \
+              -H "Referer: https://www.royalnavy.mod.uk/" \
+              "https://sccd.royalnavy.mod.uk/pdf/khm/shipping/portsmouth/$d" -o "ships-$d.pdf" \
+              && pdftotext -layout "ships-$d.pdf" "ships-$d.txt" || echo "No $d movements"
+          done
+          ls ships-*.txt >/dev/null 2>&1 && python3 scripts/ships.py ships.json ships-*.txt || echo "Nothing to parse"
+          rm -f ships-*.pdf ships-*.txt
+
       - name: Save if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tides.json
-          git diff --staged --quiet || git commit -m "Update tide data"
+          [ -f ships.json ] && git add ships.json
+          git diff --staged --quiet || git commit -m "Update tide and shipping data"
           git push
