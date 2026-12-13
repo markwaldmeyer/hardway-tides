@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T18:18Z",
+ "updated": "2026-12-13T05:17Z",
  "days": {
   "2026-12-10": [
    {
@@ -477,6 +477,120 @@
     "time": "23:00",
     "ship": "MV MONT SAINT MICHEL",
     "from": "LS3",
+    "to": "OSB",
+    "notes": ""
+   }
+  ],
+  "2026-12-14": [
+   {
+    "ser": 1,
+    "time": "05:30",
+    "ship": "MV ARMORIQUE",
+    "from": "OSB",
+    "to": "LS4",
+    "notes": ""
+   },
+   {
+    "ser": 2,
+    "time": "07:30",
+    "ship": "MV ARMORIQUE",
+    "from": "LS4",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 3,
+    "time": "09:00",
+    "ship": "MV CORBIERE SEAWAYS",
+    "from": "LS2",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 5,
+    "time": "11:45",
+    "ship": "MV CARIBBEAN STAR",
+    "from": "OSB",
+    "to": "AJQ",
+    "notes": ""
+   },
+   {
+    "ser": 6,
+    "time": "12:45",
+    "ship": "MV MONT SAINT MICHEL",
+    "from": "OSB",
+    "to": "LS4",
+    "notes": ""
+   },
+   {
+    "ser": 7,
+    "time": "15:00",
+    "ship": "MV MONT SAINT MICHEL",
+    "from": "LS4",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 8,
+    "time": "15:45",
+    "ship": "MV ISLANDER",
+    "from": "OSB",
+    "to": "LS2",
+    "notes": ""
+   },
+   {
+    "ser": 9,
+    "time": "16:15",
+    "ship": "MV CAESAREA TRADER",
+    "from": "OSB",
+    "to": "LS5",
+    "notes": ""
+   },
+   {
+    "ser": 10,
+    "time": "17:30",
+    "ship": "MV SAINT MALO",
+    "from": "OSB",
+    "to": "LS4",
+    "notes": ""
+   },
+   {
+    "ser": 11,
+    "time": "19:15",
+    "ship": "MV ISLANDER",
+    "from": "LS2",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 12,
+    "time": "20:15",
+    "ship": "MV SAINT MALO",
+    "from": "LS4",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 13,
+    "time": "20:45",
+    "ship": "MV ARMORIQUE",
+    "from": "OSB",
+    "to": "LS4",
+    "notes": ""
+   },
+   {
+    "ser": 14,
+    "time": "21:00",
+    "ship": "MV CAESAREA TRADER",
+    "from": "LS5",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 15,
+    "time": "23:00",
+    "ship": "MV ARMORIQUE",
+    "from": "LS4",
     "to": "OSB",
     "notes": ""
    }
