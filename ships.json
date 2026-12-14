@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T07:57Z",
+ "updated": "2026-12-14T19:22Z",
  "days": {
   "2026-12-10": [
    {
@@ -591,6 +591,152 @@
     "time": "23:00",
     "ship": "MV ARMORIQUE",
     "from": "LS4",
+    "to": "OSB",
+    "notes": ""
+   }
+  ],
+  "2026-12-15": [
+   {
+    "ser": 1,
+    "time": "04:45",
+    "ship": "MV BRITTANY CLIPPER",
+    "from": "OSB",
+    "to": "LS3",
+    "notes": ""
+   },
+   {
+    "ser": 2,
+    "time": "05:30",
+    "ship": "MV MONT SAINT MICHEL",
+    "from": "OSB",
+    "to": "LS4",
+    "notes": ""
+   },
+   {
+    "ser": 3,
+    "time": "05:15",
+    "ship": "MV CORBIERE SEAWAYS",
+    "from": "OSB",
+    "to": "LS5",
+    "notes": ""
+   },
+   {
+    "ser": 4,
+    "time": "07:45",
+    "ship": "MV MONT SAINT MICHEL",
+    "from": "LS4",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 5,
+    "time": "08:45",
+    "ship": "MV BRITTANY CLIPPER",
+    "from": "LS3",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 6,
+    "time": "09:00",
+    "ship": "MV CORBIERE SEAWAYS",
+    "from": "LS5",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 8,
+    "time": "10:00",
+    "ship": "HMS HURWORTH",
+    "from": "NW",
+    "to": "OSB",
+    "notes": "P & TA       CHRISTINA"
+   },
+   {
+    "ser": 9,
+    "time": "12:45",
+    "ship": "MV ARMORIQUE",
+    "from": "OSB",
+    "to": "LS4",
+    "notes": ""
+   },
+   {
+    "ser": 10,
+    "time": "13:00",
+    "ship": "MV CARIBBEAN STAR",
+    "from": "AJQ",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 11,
+    "time": "15:00",
+    "ship": "MV ARMORIQUE",
+    "from": "LS4",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 12,
+    "time": "15:45",
+    "ship": "MV ISLANDER",
+    "from": "OSB",
+    "to": "LS2",
+    "notes": ""
+   },
+   {
+    "ser": 13,
+    "time": "16:15",
+    "ship": "MV CAESAREA TRADER",
+    "from": "OSB",
+    "to": "LS5",
+    "notes": ""
+   },
+   {
+    "ser": 14,
+    "time": "19:15",
+    "ship": "MV ISLANDER",
+    "from": "LS2",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 15,
+    "time": "19:15",
+    "ship": "MV GALICIA",
+    "from": "OSB",
+    "to": "LS4",
+    "notes": ""
+   },
+   {
+    "ser": 16,
+    "time": "20:45",
+    "ship": "MV MONT SAINT MICHEL",
+    "from": "OSB",
+    "to": "LS3",
+    "notes": ""
+   },
+   {
+    "ser": 17,
+    "time": "21:00",
+    "ship": "MV CAESAREA TRADER",
+    "from": "LS5",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 18,
+    "time": "22:45",
+    "ship": "MV GALICIA",
+    "from": "LS4",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 19,
+    "time": "23:00",
+    "ship": "MV MONT SAINT MICHEL",
+    "from": "LS3",
     "to": "OSB",
     "notes": ""
    }
