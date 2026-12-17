@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T09:54Z",
+ "updated": "2026-12-17T18:30Z",
  "days": {
   "2026-12-10": [
    {
@@ -996,6 +996,96 @@
     "ser": 20,
     "time": "23:30",
     "ship": "MV SANTONA",
+    "from": "LS4",
+    "to": "OSB",
+    "notes": ""
+   }
+  ],
+  "2026-12-18": [
+   {
+    "ser": 1,
+    "time": "05:45",
+    "ship": "MV ARMORIQUE",
+    "from": "OSB",
+    "to": "LS3",
+    "notes": ""
+   },
+   {
+    "ser": 2,
+    "time": "06:45",
+    "ship": "MV SAINT MALO",
+    "from": "OSB",
+    "to": "LS4",
+    "notes": ""
+   },
+   {
+    "ser": 3,
+    "time": "09:00",
+    "ship": "MV CORBIERE SEAWAYS",
+    "from": "LS2",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 4,
+    "time": "15:00",
+    "ship": "MV ARMORIQUE",
+    "from": "LS3",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 5,
+    "time": "16:15",
+    "ship": "MV CAESAREA TRADER",
+    "from": "OSB",
+    "to": "LS2",
+    "notes": ""
+   },
+   {
+    "ser": 6,
+    "time": "16:45",
+    "ship": "MV ISLANDER",
+    "from": "OSB",
+    "to": "LS3",
+    "notes": ""
+   },
+   {
+    "ser": 7,
+    "time": "20:15",
+    "ship": "MV SAINT MALO",
+    "from": "LS4",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 8,
+    "time": "20:30",
+    "ship": "MV ISLANDER",
+    "from": "LS3",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 9,
+    "time": "20:45",
+    "ship": "MV MONT SAINT MICHEL",
+    "from": "OSB",
+    "to": "LS4",
+    "notes": ""
+   },
+   {
+    "ser": 10,
+    "time": "21:00",
+    "ship": "MV CAESAREA TRADER",
+    "from": "LS2",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 11,
+    "time": "23:00",
+    "ship": "MV MONT SAINT MICHEL",
     "from": "LS4",
     "to": "OSB",
     "notes": ""
