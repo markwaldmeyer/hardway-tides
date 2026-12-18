@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T09:40Z",
+ "updated": "2026-12-18T18:12Z",
  "days": {
   "2026-12-10": [
    {
@@ -1086,6 +1086,120 @@
     "ser": 11,
     "time": "23:00",
     "ship": "MV MONT SAINT MICHEL",
+    "from": "LS4",
+    "to": "OSB",
+    "notes": ""
+   }
+  ],
+  "2026-12-19": [
+   {
+    "ser": 1,
+    "time": "05:15",
+    "ship": "MV CORBIERE SEAWAYS",
+    "from": "OSB",
+    "to": "LS5",
+    "notes": ""
+   },
+   {
+    "ser": 2,
+    "time": "05:30",
+    "ship": "MV ARMORIQUE",
+    "from": "OSB",
+    "to": "LS4",
+    "notes": ""
+   },
+   {
+    "ser": 3,
+    "time": "05:45",
+    "ship": "MV BRITTANY CLIPPER",
+    "from": "OSB",
+    "to": "LS3",
+    "notes": ""
+   },
+   {
+    "ser": 4,
+    "time": "08:00",
+    "ship": "MV ARMORIQUE",
+    "from": "LS4",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 5,
+    "time": "08:15",
+    "ship": "MV BRITTANY CLIPPER",
+    "from": "LS3",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 6,
+    "time": "09:00",
+    "ship": "MV CORBIERE SEAWAYS",
+    "from": "LS5",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 7,
+    "time": "11:15",
+    "ship": "MV LOMBOK STRAIT",
+    "from": "OSB",
+    "to": "FHQ",
+    "notes": ""
+   },
+   {
+    "ser": 8,
+    "time": "12:45",
+    "ship": "MV MONT SAINT MICHEL",
+    "from": "OSB",
+    "to": "LS4",
+    "notes": ""
+   },
+   {
+    "ser": 9,
+    "time": "15:00",
+    "ship": "MV MONT SAINT MICHEL",
+    "from": "LS4",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 10,
+    "time": "16:45",
+    "ship": "MV ISLANDER",
+    "from": "OSB",
+    "to": "LS4",
+    "notes": ""
+   },
+   {
+    "ser": 11,
+    "time": "20:30",
+    "ship": "MV ISLANDER",
+    "from": "LS4",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 12,
+    "time": "20:45",
+    "ship": "MV ARMORIQUE",
+    "from": "OSB",
+    "to": "LS4",
+    "notes": ""
+   },
+   {
+    "ser": 13,
+    "time": "22:45",
+    "ship": "MS SPIRIT OF DISCOVERY",
+    "from": "OSB",
+    "to": "LS2",
+    "notes": ""
+   },
+   {
+    "ser": 14,
+    "time": "23:00",
+    "ship": "MV ARMORIQUE",
     "from": "LS4",
     "to": "OSB",
     "notes": ""
