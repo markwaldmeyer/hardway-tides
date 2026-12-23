@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T10:06Z",
+ "updated": "2026-12-23T19:38Z",
  "days": {
   "2026-12-10": [
    {
@@ -1834,6 +1834,72 @@
     "ship": "MV ARMORIQUE",
     "from": "LS4",
     "to": "OSB",
+    "notes": ""
+   }
+  ],
+  "2026-12-24": [
+   {
+    "ser": 2,
+    "time": "05:15",
+    "ship": "",
+    "from": "OSB",
+    "to": "LS2",
+    "notes": ""
+   },
+   {
+    "ser": 3,
+    "time": "05:30",
+    "ship": "MV MONT SAINT MICHEL",
+    "from": "OSB",
+    "to": "LS4",
+    "notes": ""
+   },
+   {
+    "ser": 4,
+    "time": "06:15",
+    "ship": "MV WHITSTAR",
+    "from": "FHQ",
+    "to": "LS4-B",
+    "notes": ""
+   },
+   {
+    "ser": 5,
+    "time": "07:45",
+    "ship": "MV WHITSTAR",
+    "from": "LS4-B",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 6,
+    "time": "08:00",
+    "ship": "MV MONT SAINT MICHEL",
+    "from": "LS4",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 7,
+    "time": "08:00",
+    "ship": "MV COLOMBIAN STAR",
+    "from": "AJQ",
+    "to": "OSB",
+    "notes": ""
+   },
+   {
+    "ser": 9,
+    "time": "11:15",
+    "ship": "MV ATLANTIC KLIPPER",
+    "from": "OSB",
+    "to": "FHQ",
+    "notes": ""
+   },
+   {
+    "ser": 10,
+    "time": "16:45",
+    "ship": "MV ISLANDER",
+    "from": "OSB",
+    "to": "LS3",
     "notes": ""
    }
   ]
