@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:48Z",
+ "updated": "2026-12-30T20:19Z",
  "days": {
   "2026-12-16": [
    {
@@ -1733,6 +1733,14 @@
     "from": "OSB",
     "to": "LS2",
     "notes": ""
+   },
+   {
+    "ser": 6,
+    "time": "17:45",
+    "ship": "MV FURE VANGUARD",
+    "from": "OFJ",
+    "to": "OSB",
+    "notes": "P & TA          BOUNTIFUL, INDULGENT"
    }
   ]
  }
