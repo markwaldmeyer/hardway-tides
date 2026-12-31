@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:00Z",
+ "updated": "2026-12-31T20:36Z",
  "days": {
   "2026-12-17": [
    {
@@ -1611,14 +1611,6 @@
     "from": "OFJ",
     "to": "OSB",
     "notes": "P & TA"
-   },
-   {
-    "ser": 10,
-    "time": "19:00",
-    "ship": "HMS SEVERN",
-    "from": "SWW",
-    "to": "OSB",
-    "notes": "P & TA       BOUNTIFUL"
    }
   ]
  }
